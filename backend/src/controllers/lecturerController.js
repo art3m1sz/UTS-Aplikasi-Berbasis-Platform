@@ -1,7 +1,5 @@
-
 const pool = require("../config/db");
 
-// GET all lecturers
 const getAllLecturers = async (req, res) => {
     try {
         const [rows] = await pool.query(`
@@ -29,7 +27,6 @@ const getAllLecturers = async (req, res) => {
     }
 };
 
-// GET lecturer by ID
 const getLecturerById = async (req, res) => {
     try {
         const { id } = req.params;
@@ -67,7 +64,6 @@ const getLecturerById = async (req, res) => {
     }
 };
 
-// CREATE lecturer
 const createLecturer = async (req, res) => {
     try {
         const {
@@ -126,7 +122,6 @@ const createLecturer = async (req, res) => {
     }
 };
 
-// UPDATE lecturer
 const updateLecturer = async (req, res) => {
     try {
         const { id } = req.params;
@@ -207,7 +202,6 @@ const updateLecturer = async (req, res) => {
     }
 };
 
-// DELETE lecturer
 const deleteLecturer = async (req, res) => {
     try {
         const { id } = req.params;

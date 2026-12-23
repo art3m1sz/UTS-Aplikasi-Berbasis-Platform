@@ -5,6 +5,7 @@ const pool = require("./src/config/db");
 const courseRoutes = require("./src/routes/courseRoutes");
 const studentRoutes = require("./src/routes/studentRoutes");
 const lecturerRoutes = require("./src/routes/lecturerRoutes");
+const authRoutes = require("./src/routes/authRoutes");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
@@ -30,6 +31,7 @@ app.get("/api/health", async (req, res) => {
 app.use("/api/courses", courseRoutes);
 app.use("/api/students", studentRoutes);
 app.use("/api/lecturers", lecturerRoutes);
+app.use("/api/auth", authRoutes);
 
 app.listen(PORT, "0.0.0.0", () => {
     console.log(`Server running on port ${PORT}`);
